@@ -64,46 +64,116 @@ section{padding:40px 0}
 footer{align-items:start;flex-direction:column;gap:10px}
 }
 @media(max-width:510px){
-nav .button{padding:0;border:0}nav{gap:13px;font-size:13px}
+nav .button{padding:0;border:0}nav{flex-wrap:wrap;justify-content:flex-end}nav{gap:13px;font-size:13px}
 .actions .button{padding:12px 13px;gap:8px;font-size:14px}
 .status{font-size:10px;letter-spacing:.5px}
 .brand{font-size:22px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+#research{background:#efedff;border:0;border-radius:20px;padding:clamp(24px,4vw,56px);margin-bottom:58px}
+#research h2{margin:12px 0 18px}
+#research p{font-size:18px;max-width:70ch;margin-bottom:0}
+#independent article{padding:22px 0 0;border-top:2px solid var(--purple)}
+#independent h3{margin:12px 0}
+#independent strong{font-weight:600}
+@media(max-width:380px){header nav{gap:9px;font-size:12px}.actions{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><a class="brand" href="#" aria-label="Mohammed Mueiz home">MM<em>.</em></a>
-<nav><a href="#work">Projects</a><a href="#about">About</a><a class="button" href="#contact">Contact ↗</a></nav></header>
+<nav><a href="#work">Projects</a><a href="#research">Research</a><a href="#about">About</a><a class="button" href="#contact">Contact ↗</a></nav></header>
 <main>
 <div class="hero">
 <div class="status">Open to internships &amp; full-time roles</div>
 <h1>Mohammed<br>Mueiz<em>.</em></h1>
-<p>I’m an AI and machine learning student in Bengaluru. I build local AI assistants and computer vision systems that work on everyday hardware.</p>
-<div class="actions"><a href="#work" class="button primary">View projects ↓</a><a class="button" href="Mohammed_Mueiz_AI_Engineering.pdf" download>Résumé ↓</a></div>
+<p>I’m an AI and machine learning student in Bengaluru. I build local AI assistants and computer vision systems, and study quantum machine learning.</p>
+<div class="actions"><a href="#work" class="button primary">View projects ↓</a><a class="button" href="Mohammed_Mueiz_AI_Engineering.pdf?v=20261220" download="Mohammed_Mueiz_Final_Resume.pdf">Résumé ↓</a></div>
 <canvas id="knot" aria-hidden="true"></canvas>
 </div>
 <section id="work">
-<h2>Selected projects<em>.</em></h2>
+<h2>Team projects<em>.</em></h2>
 <div class="grid">
-<article><canvas aria-hidden="true"></canvas><div class="eyebrow">Generative AI / Python · Ollama · FastAPI</div>
-<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px"><h3>PHOENIX</h3><a href="PHOENIX_Mohammed_Mueiz.pdf" target="_blank" rel="noopener" aria-label="View PHOENIX project showcase (PDF)">View Project ↗</a></div><p>My team and I built a voice assistant that plans tasks, searches local documents and checks its own work. I focused on running the models on a laptop GPU with 6 GB of memory.</p>
-<details><summary>Engineering &amp; results</summary><p>We used a 4-bit Qwen 3.5 4B model, limited context to 16K tokens and ran GPU-intensive tasks one at a time. The larger 9B model needed CPU offloading and generated just 0.41 tokens per second, below our 2-token target.</p><p>Across 48 missions per configuration, recovery improved task success from 60% to 77%. In a separate test, the verifier caught 19 of 20 deliberately introduced faults.</p></details></article>
+<article><canvas aria-hidden="true"></canvas><div class="eyebrow">Generative AI / Python · Ollama · FastAPI · RAG</div>
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px"><h3>PHOENIX</h3><a href="PHOENIX_Mohammed_Mueiz.pdf" target="_blank" rel="noopener" aria-label="View PHOENIX project showcase (PDF)">View Project ↗</a></div><p>My team and I built a voice assistant that plans tasks, searches local documents and checks its own work. I focused on fitting the models on a 6 GB RTX 3050 laptop GPU and helped build the retry and verification logic.</p>
+<details><summary>Engineering &amp; results</summary><p>We used a 4-bit Qwen 3.5 4B model, limited context to 16K tokens and ran GPU-intensive tasks one at a time. The 9B model needed CPU offloading. A separate 35B model ran at 0.41 tokens per second, below our target of 2.</p><p>Across 48 missions per configuration, recovery improved task success from 60% to 77%. In a separate test, the verifier caught 19 of 20 deliberately introduced faults.</p></details></article>
 <article><canvas aria-hidden="true"></canvas><div class="eyebrow">Computer vision / MediaPipe · Next.js</div>
-<h3>Hollow · Driver safety</h3><p>Our four-person team won first place among approximately 90 teams at the 36-hour NEXORA Hackathon in 2026. We built a browser app that flags driver fatigue from eye closure and yawning.</p>
+<h3>Hollow · Driver safety</h3><p>Our four-person team won first place among approximately 90 teams at the 36-hour national NEXORA Hackathon in 2026. We built a browser app that flags driver fatigue from eye closure and yawning.</p>
 <details><summary>Engineering &amp; results</summary><p>The app tracks 468 facial landmarks and escalates warnings through three levels. Our team recorded 98% drowsiness detection accuracy during testing.</p><div class="links"><a href="https://hollow-app-puce.vercel.app/">Live app ↗</a><a href="https://github.com/Mohammedmueiz/Hollow">GitHub ↗</a></div></details></article>
-<article><div class="eyebrow">Computer vision / Python · YOLOv11</div><h3>SafeVision+</h3><p>We combined a general object detector with a specialized model to flag weapons and fights in CCTV footage. The system sends incident snapshots to responders through Telegram.</p><a href="https://github.com/Mohammedmueiz/SafeVision">View repository ↗</a></article>
+<article><div class="eyebrow">Computer vision / Python · YOLOv11</div><h3>SafeVision+</h3><p>I annotated images in Roboflow and fine-tuned YOLOv11 with Ultralytics on Google Colab and a local NVIDIA GPU. Our team estimated 95% detection accuracy for weapons and fights on real-world footage. The system sends snapshots through the Telegram API.</p><a href="https://github.com/Mohammedmueiz/SafeVision">View repository ↗</a></article>
 <article><div class="eyebrow">In development / Flutter · Firebase</div><h3>StreetLens</h3><p>My team is developing a mobile app to report potholes, road damage and garbage to local authorities. We use YOLO and OpenCV to identify issues and Google Maps to locate them.</p></article>
 </div></section>
-<section id="about"><h2>Experience &amp; research<em>.</em></h2>
-<div class="row"><div class="eyebrow">2025–2026</div><div><h3>Quantum Computing Intern</h3><p>At HKBK College of Engineering, I built and simulated quantum circuits in Qiskit and PennyLane. I implemented variational quantum classifiers and quantum support vector machines.</p></div></div>
-<div class="row"><div class="eyebrow">Leadership</div><div><h3>AI Ambassador</h3><p>I organize hackathons, support student AI initiatives and represent my college at technical events.</p></div></div>
-<div class="row"><div class="eyebrow">Research in progress</div><div><h3>Quantum ML for lung cancer detection</h3><p>I’m reviewing literature and drafting a manuscript on combining cell-free DNA fragment profiles with CT imaging features. The proposed study compares quantum kernels and variational circuits with classical classifiers.</p></div></div>
-<div class="row"><div class="eyebrow">Web development</div><div><h3>Education platform</h3><p>I helped build and deploy a website with a staff publishing dashboard using Next.js, Tailwind CSS and Supabase.</p></div></div>
-<div class="row"><div class="eyebrow">Expected 2027</div><div><h3>B.E. in Artificial Intelligence and Machine Learning</h3><p>HKBK College of Engineering, Bengaluru</p></div></div>
+<section id="independent">
+  <h2>Independent projects<em>.</em></h2>
+  <div class="grid">
+    <article>
+      <div class="eyebrow">2026–Present / In development</div>
+      <h3>Manuscrypta · Academic typesetting</h3>
+      <strong>Founder &amp; Independent Developer</strong>
+      <p>I built a prototype that uses MiniLM on the user’s device to match sections of a research manuscript to a reference layout. In one Word export test, I reduced the height difference between the last two columns from 465 points to 6.</p>
+    </article>
+    <article>
+      <div class="eyebrow">2026–Present / In development</div>
+      <h3>AI Shorts · Personalized news</h3>
+      <strong>Next.js, Expo, Supabase and Claude API</strong>
+      <p>I’m building a web and mobile reader that summarizes AI news in about 60 words per story. It ranks articles by interest, importance and freshness, using signals such as reading time and bookmarks.</p>
+    </article>
+  </div>
 </section>
-<section id="contact"><h2>Get in touch<em>.</em></h2><p>I’m open to internships and full-time roles in AI, machine learning and generative AI.</p><a href="mailto:mohammedmueiz28@gmail.com">mohammedmueiz28@gmail.com ↗</a></section></main>
+<section id="research">
+  <div class="eyebrow">Independent research / Manuscript in preparation</div>
+  <h2>BLQRL · Lung cancer classification<em>.</em></h2>
+  <p>I compared 11 classical and quantum models using DNA fragment profiles and features extracted from CT scans. Logistic regression achieved the highest AUROC, <strong>0.766 on 20 held-out patients</strong>. I’m preparing a manuscript on this exploratory study.</p>
+</section>
+<section id="about">
+  <h2>Experience &amp; leadership<em>.</em></h2>
+  <div class="row">
+    <div class="eyebrow">2025–2026</div>
+    <div><h3>Quantum Computing Intern</h3>
+    <p>At HKBK College of Engineering, I built and simulated quantum circuits with Qiskit and PennyLane. I implemented variational quantum classifiers and quantum support vector machines to explore hybrid learning with quantum kernels.</p></div>
+  </div>
+  <div class="row">
+    <div class="eyebrow">2025–Present</div>
+    <div><h3>AI Ambassador</h3>
+    <p>I organize hackathons, promote AI initiatives on campus and represent HKBK College of Engineering at technical events.</p></div>
+  </div>
+  <div class="row">
+    <div class="eyebrow">Web development</div>
+    <div><h3>Education platform</h3>
+    <p>I helped build and deploy a website with a staff publishing dashboard using Next.js, Tailwind CSS and Supabase.</p></div>
+  </div>
+</section>
+<section id="education">
+  <h2>Education &amp; training<em>.</em></h2>
+  <div class="row">
+    <div class="eyebrow">Expected 2027</div>
+    <div><h3>HKBK College of Engineering, Bengaluru</h3>
+    <p>B.E. in Artificial Intelligence and Machine Learning</p>
+    <p>CGPA of 7.5/10 through Semester 6</p></div>
+  </div>
+  <div class="row">
+    <div class="eyebrow">Oct 2026–Sep 2027 (expected)</div>
+    <div><h3>Indian Institute of Technology Dharwad (IIT Dharwad)</h3>
+    <p><strong>Artificial Intelligence Technocrat</strong> · One-year training programme under PM VIKAS</p>
+    <p>Coursework and practical assignments cover machine learning, computer vision, natural language processing, object-oriented programming, data structures and algorithms in Python, computer networks and employability skills.</p></div>
+  </div>
+  <div class="row">
+    <div class="eyebrow">Nov 2026</div>
+    <div><h3>AWS Data Analytics (FSP)</h3><p>NASSCOM FutureSkills Prime · Gold, 100/100 on the assessment</p></div>
+  </div>
+  <div class="row">
+    <div class="eyebrow">Oct 2026</div>
+    <div><h3>Deep Learning, NLP and Artificial Intelligence</h3><p>NASSCOM FutureSkills Prime</p></div>
+  </div>
+</section>
+<section id="skills">
+  <h2>Technical skills<em>.</em></h2>
+  <div class="row"><div class="eyebrow">Programming &amp; ML</div><div>Python, SQL, Java, C++, JavaScript, PyTorch, TensorFlow, scikit-learn, OpenCV</div></div>
+  <div class="row"><div class="eyebrow">Generative AI</div><div>Retrieval-augmented generation (RAG), LangChain, LangGraph, FAISS, Ollama, MCP</div></div>
+  <div class="row"><div class="eyebrow">Cloud &amp; tools</div><div>AWS, Azure, Google Cloud, Docker, Kubernetes, GitHub Actions, Linux</div></div>
+</section>
+<section id="contact"><h2>Get in touch<em>.</em></h2><p>I’m open to internships and full-time roles in machine learning, generative AI and applied research.</p><a href="mailto:mohammedmueiz28@gmail.com">mohammedmueiz28@gmail.com ↗</a></section></main>
 <footer>Mohammed Mueiz · Bengaluru, India<div class="links"><a href="https://github.com/Mohammedmueiz">GitHub ↗</a><a href="https://www.linkedin.com/in/mohammed-mueiz-63ab15299">LinkedIn ↗</a><a href="#">Back to top ↑</a></div></footer>
 </div>
 <script src="art.js"></script>
