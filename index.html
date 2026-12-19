@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammed Mueiz — AI & Machine Learning</title>
+<meta name="description" content="AI engineering portfolio of Mohammed Mueiz, Bengaluru. Local language models, computer vision and quantum computing.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#171630;--purple:#5b40df;--line:#dcdde9}
+body{margin:0;background:#fafaff;color:var(--ink);font:16px/1.55 'Segoe UI',Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--purple)}
+.wrap{width:min(1160px,88%);margin:auto}
+header,nav,.actions,.links,.brand,footer{display:flex;align-items:center;gap:28px}
+header,footer{justify-content:space-between;padding:23px 0}
+header{border-bottom:1px solid var(--line)}
+.brand{font:bold 26px Arial;letter-spacing:-2px;gap:0}
+em{color:var(--purple);font-style:normal}
+nav,.actions,.links{font-size:15px;font-weight:600}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:16px;border:1px solid #c7c6d9;border-radius:10px;padding:12px 21px}
+nav .button{padding:9px 17px}
+.primary{background:var(--purple);color:white;border-color:transparent}
+.primary:hover{background:#4027bc;color:white}
+.hero{position:relative;isolation:isolate;padding:clamp(65px,7vw,108px) 0}
+#knot{position:absolute;right:-5%;top:0;width:54%;height:100%;z-index:-1;background:radial-gradient(ellipse,#e4dfff,transparent 68%)}
+.status,.eyebrow{font:600 12px/1.4 Consolas,monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--purple)}
+.status{display:flex;align-items:center;gap:11px;color:#464358}
+.status:before{content:'';width:8px;height:8px;border-radius:50%;background:#109c72;box-shadow:0 0 0 4px #def5ed}
+h1,h2,h3{margin:0;font-family:Arial,sans-serif;letter-spacing:-.055em}
+h1{font-size:clamp(70px,7.8vw,114px);line-height:.94;margin:26px 0}
+.hero p{font-size:clamp(18px,1.55vw,22px);max-width:49%;line-height:1.5;letter-spacing:-.02em}
+p{color:#54536b}
+.actions{gap:12px;margin-top:30px}
+section,footer{border-top:1px solid var(--line)}
+section{padding:56px 0 70px}
+h2{font-size:clamp(36px,4vw,54px);line-height:1.1;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 24px}
+article canvas{display:block;width:100%;aspect-ratio:2.4;border-radius:16px;margin-bottom:20px}
+h3{font-size:26px;letter-spacing:-.035em;line-height:1.25;margin:7px 0}
+article p{margin:10px 0 15px;max-width:54ch}
+article{padding-bottom:16px}
+summary,.links a,article a{cursor:pointer;font-weight:600;color:var(--purple)}
+summary{list-style:none}
+summary:after{content:' +'}
+details[open] summary:after{content:' −'}
+details p{font-size:15px}
+.row{display:grid;grid-template-columns:30% 1fr;gap:18px;padding:21px 0;border-top:1px solid var(--line)}
+.row p,.row h3{margin:0}
+.row p{margin-top:7px}
+.row .eyebrow{padding-top:7px}
+#contact{padding-bottom:45px}
+#contact>a{font-size:clamp(17px,4vw,46px);letter-spacing:-.045em;color:var(--purple);font-weight:600}
+footer{font-size:14px}
+@media(max-width:800px){
+nav{gap:16px;font-size:14px}header{gap:8px}
+.hero{padding:42px 0 52px;display:flex;flex-direction:column}
+#knot{position:static;width:100%;height:280px;order:5;margin:22px 0 -26px}
+.hero p{max-width:550px;margin:0}
+h1{font-size:clamp(48px,14.8vw,90px);margin:22px 0}
+.grid{grid-template-columns:1fr}
+section{padding:40px 0}
+.row{grid-template-columns:1fr;gap:8px}
+footer{align-items:start;flex-direction:column;gap:10px}
+}
+@media(max-width:510px){
+nav .button{padding:0;border:0}nav{gap:13px;font-size:13px}
+.actions .button{padding:12px 13px;gap:8px;font-size:14px}
+.status{font-size:10px;letter-spacing:.5px}
+.brand{font-size:22px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="#" aria-label="Mohammed Mueiz home">MM<em>.</em></a>
+<nav><a href="#work">Projects</a><a href="#about">About</a><a class="button" href="#contact">Contact ↗</a></nav></header>
+<main>
+<div class="hero">
+<div class="status">Open to internships &amp; full-time roles</div>
+<h1>Mohammed<br>Mueiz<em>.</em></h1>
+<p>I’m an AI and machine learning student in Bengaluru. I build local AI assistants and computer vision systems that work on everyday hardware.</p>
+<div class="actions"><a href="#work" class="button primary">View projects ↓</a><a class="button" href="Mohammed_Mueiz_AI_Engineering.pdf" download>Résumé ↓</a></div>
+<canvas id="knot" aria-hidden="true"></canvas>
+</div>
+<section id="work">
+<h2>Selected projects<em>.</em></h2>
+<div class="grid">
+<article><canvas aria-hidden="true"></canvas><div class="eyebrow">Generative AI / Python · Ollama · FastAPI</div>
+<h3>PHOENIX</h3><p>My team and I built a voice assistant that plans tasks, searches local documents and checks its own work. I focused on running the models on a laptop GPU with 6 GB of memory.</p>
+<details><summary>Engineering &amp; results</summary><p>We used a 4-bit Qwen 3.5 4B model, limited context to 16K tokens and ran GPU-intensive tasks one at a time. The larger 9B model needed CPU offloading and generated just 0.41 tokens per second, below our 2-token target.</p><p>Across 48 missions per configuration, recovery improved task success from 60% to 77%. In a separate test, the verifier caught 19 of 20 deliberately introduced faults.</p></details></article>
+<article><canvas aria-hidden="true"></canvas><div class="eyebrow">Computer vision / MediaPipe · Next.js</div>
+<h3>Hollow · Driver safety</h3><p>Our four-person team won first place among approximately 90 teams at the 36-hour NEXORA Hackathon in 2026. We built a browser app that flags driver fatigue from eye closure and yawning.</p>
+<details><summary>Engineering &amp; results</summary><p>The app tracks 468 facial landmarks and escalates warnings through three levels. Our team recorded 98% drowsiness detection accuracy during testing.</p><div class="links"><a href="https://hollow-app-puce.vercel.app/">Live app ↗</a><a href="https://github.com/Mohammedmueiz/Hollow">GitHub ↗</a></div></details></article>
+<article><div class="eyebrow">Computer vision / Python · YOLOv11</div><h3>SafeVision+</h3><p>We combined a general object detector with a specialized model to flag weapons and fights in CCTV footage. The system sends incident snapshots to responders through Telegram.</p><a href="https://github.com/Mohammedmueiz/SafeVision">View repository ↗</a></article>
+<article><div class="eyebrow">In development / Flutter · Firebase</div><h3>StreetLens</h3><p>My team is developing a mobile app to report potholes, road damage and garbage to local authorities. We use YOLO and OpenCV to identify issues and Google Maps to locate them.</p></article>
+</div></section>
+<section id="about"><h2>Experience &amp; research<em>.</em></h2>
+<div class="row"><div class="eyebrow">2025–2026</div><div><h3>Quantum Computing Intern</h3><p>At HKBK College of Engineering, I built and simulated quantum circuits in Qiskit and PennyLane. I implemented variational quantum classifiers and quantum support vector machines.</p></div></div>
+<div class="row"><div class="eyebrow">Leadership</div><div><h3>AI Ambassador</h3><p>I organize hackathons, support student AI initiatives and represent my college at technical events.</p></div></div>
+<div class="row"><div class="eyebrow">Research in progress</div><div><h3>Quantum ML for lung cancer detection</h3><p>I’m reviewing literature and drafting a manuscript on combining cell-free DNA fragment profiles with CT imaging features. The proposed study compares quantum kernels and variational circuits with classical classifiers.</p></div></div>
+<div class="row"><div class="eyebrow">Web development</div><div><h3>Education platform</h3><p>I helped build and deploy a website with a staff publishing dashboard using Next.js, Tailwind CSS and Supabase.</p></div></div>
+<div class="row"><div class="eyebrow">Expected 2027</div><div><h3>B.E. in Artificial Intelligence and Machine Learning</h3><p>HKBK College of Engineering, Bengaluru</p></div></div>
+</section>
+<section id="contact"><h2>Get in touch<em>.</em></h2><p>I’m open to internships and full-time roles in AI, machine learning and generative AI.</p><a href="mailto:mohammedmueiz28@gmail.com">mohammedmueiz28@gmail.com ↗</a></section></main>
+<footer>Mohammed Mueiz · Bengaluru, India<div class="links"><a href="https://github.com/Mohammedmueiz">GitHub ↗</a><a href="https://www.linkedin.com/in/mohammed-mueiz-63ab15299">LinkedIn ↗</a><a href="#">Back to top ↑</a></div></footer>
+</div>
+<script src="art.js"></script>
+</body></html>
